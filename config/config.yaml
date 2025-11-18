@@ -1,0 +1,82 @@
+# Federated Learning Configuration
+
+# Data Configuration
+data:
+  data_dir: "preprocessed data"
+  seq_length: 168  # 7 days * 24 hours
+  forecast_horizon: 24  # 24 hours ahead
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  batch_size: 32
+  scaler_type: "robust"  # robust, minmax, standard
+  target_column: "active_power"
+  feature_columns:
+    - "precipitation"
+    - "temperature"
+    - "wind_speed"
+    - "humidity"
+    - "hour"
+    - "dayofweek"
+    - "month"
+    - "is_holiday"
+    - "hour_sin"
+    - "hour_cos"
+    - "dow_sin"
+    - "dow_cos"
+    - "month_sin"
+    - "month_cos"
+
+# Model Configuration
+model:
+  name: "LSTM"  # LSTM or BiLSTM
+  input_size: 14  # Number of features
+  hidden_size: 64
+  num_layers: 2
+  output_size: 24  # forecast_horizon
+  dropout: 0.2
+
+# Federated Learning Configuration
+federated:
+  aggregation_strategy: "fedavg"  # fedavg, fedprox, fedadam
+  num_rounds: 50
+  client_fraction: 1.0  # Fraction of clients to use per round
+  local_epochs: 5
+  random_selection: false
+
+  # FedProx specific
+  proximal_mu: 0.01
+
+  # FedAdam specific
+  server_lr: 0.01
+  beta1: 0.9
+  beta2: 0.999
+
+# Training Configuration
+training:
+  optimizer: "adam"  # adam, sgd, adamw
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  early_stopping_patience: 10
+  min_delta: 0.0001
+
+# Device Configuration
+device:
+  use_cuda: true
+  cuda_device: 0
+
+# Logging Configuration
+logging:
+  log_dir: "logs"
+  save_dir: "checkpoints"
+  tensorboard: true
+  save_interval: 5  # Save model every N rounds
+  print_interval: 1  # Print metrics every N rounds
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+# Experiment Configuration
+experiment:
+  name: "federated_load_forecasting"
+  seed: 42
+  description: "Federated Learning for electricity load forecasting"
