@@ -1,0 +1,56 @@
+# Device configurations for Federated Learning
+# 풍력발전기 (WT) devices
+
+devices:
+  - id: "3f3e8443-00a8-47f5-880e-1dfe43024cf5"
+    name: "금성산풍력발전"
+    type: "WT"
+    capacity: 20000  # kW (예시)
+
+  - id: "ea6c0bf4-b815-4ea8-8914-cba074f477a4"
+    name: "금성풍력발전"
+    type: "WT"
+    capacity: 20000
+
+  - id: "4df622fb-e3dd-4951-885b-e2ef623437a5"
+    name: "김녕풍력"
+    type: "WT"
+    capacity: 15000
+
+  - id: "f33b493e-639a-40c7-bad9-f19eac17080b"
+    name: "성산풍력Ⅰ"
+    type: "WT"
+    capacity: 20000
+
+  - id: "65946481-5715-4044-8fb3-d81eb0772603"
+    name: "양양만월산풍력 #1"
+    type: "WT"
+    capacity: 30000
+
+  - id: "69c2f8f5-e33f-4e0b-a322-850c2ab6cfeb"
+    name: "양양만월산풍력 #2"
+    type: "WT"
+    capacity: 30000
+
+  - id: "38d6dd91-6388-4968-ad1e-3300a622603a"
+    name: "양양풍력 2호기"
+    type: "WT"
+    capacity: 10000
+
+  - id: "1c91306d-b008-4477-b8b1-13c6013f5f4c"
+    name: "영광풍력_육상"
+    type: "WT"
+    capacity: 20000
+
+  - id: "621921ed-3361-4a9e-9f71-df2884379893"
+    name: "영광풍력_해상1"
+    type: "WT"
+    capacity: 30000
+
+  - id: "06b3b1a2-5cd9-437b-a1b9-7cf7235ad21e"
+    name: "영광풍력_해상2"
+    type: "WT"
+    capacity: 30000
+
+# Note: 실제 사용 시 각 device의 정확한 capacity와 데이터 파일 경로를 설정해야 합니다.
+# 현재는 처음 10개 device만 설정했습니다. 필요에 따라 나머지 14개도 추가하세요.
